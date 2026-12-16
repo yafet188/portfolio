@@ -1,0 +1,9 @@
+# Send page addresses such as /about to the app, so they work when
+# opened directly or refreshed. Real files are served as they are.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
