@@ -152,7 +152,7 @@ export default function Home() {
             <div className="home-about__bio">
               <motion.p className="home-about__bio-large" {...revealProps}>
                 I have pursued a BSc (Honours) in Computer Science with a Minor in UX Design
-                from Wilfrid Laurier University. I am currently working as an Operations &amp; Systems Engineer at MDW Group Africa,
+                from Wilfrid Laurier University. I am currently the Director of Operations at MDW Group Africa,
                 where I oversee technical operations and systems infrastructure, driving process optimization and cross-functional
                 coordination to support organizational growth.
               </motion.p>
