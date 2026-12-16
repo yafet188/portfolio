@@ -8,6 +8,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  z-index: 1; /* covers the footer, which is revealed at the end */
+  background: var(--color-black);
   gap: 100px;
   padding: 80px 20px 80px;
 }
@@ -15,26 +18,34 @@
 /* ── Hero intro ─────────────────────────────────────── */
 .inner-page__intro {
   width: 100%;
-  max-width: 1100px;
+  max-width: var(--max-content);
   overflow: hidden;
   text-align: center;
 }
 
 .inner-page__title {
   font-family: var(--font-heading);
-  font-size: clamp(64px, 13vw, 190px);
+  font-size: calc(180 * var(--s));
   font-weight: 900;
-  letter-spacing: 0.04em;
-  line-height: 1;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--color-vivid);
   display: flex;
   justify-content: center;
-  overflow: hidden;
-  padding-bottom: 0.05em;
-  transform: scaleX(0.82);
-  transform-origin: center;
+}
+
+.inner-page__star {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 26px auto 16px;
+  color: var(--color-vivid);
 }
 
 .inner-page__title-char {
   display: inline-block;
+}
+
+@media (max-width: 809px) {
+  .inner-page__title { font-size: min(80px, 20.5vw); }
 }

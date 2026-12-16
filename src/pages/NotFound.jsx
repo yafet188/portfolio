@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import Nav from '../components/Nav'
+import PageTitle from '../components/PageTitle'
+import Footer from '../components/Footer'
 import './InnerPage.css'
 import './NotFound.css'
 
@@ -7,11 +9,13 @@ export default function NotFound() {
   return (
     <div className="inner-page">
       <Nav />
-      <main className="notfound">
-        <h1 className="notfound__code">404</h1>
-        <p className="notfound__msg">This page doesn't exist.</p>
-        <Link to="/" className="notfound__back">← Back to home</Link>
+      <main className="inner-page__body">
+        <PageTitle>404</PageTitle>
+        <p className="notfound__msg">
+          Ooops! Something went wrong. Please go back to <Link to="/">homepage</Link>.
+        </p>
       </main>
+      <Footer />
     </div>
   )
 }

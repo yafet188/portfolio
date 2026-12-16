@@ -10,14 +10,20 @@
   --color-light-brown:  rgb(217, 202, 191);
   --color-dark-brown:   rgb(48, 27, 9);
   --color-semi-light:   rgb(196, 183, 173);
+  --color-darkest-brown: rgb(26, 14, 5);
   --color-grey:         rgba(161, 161, 161, 0.57);
   --color-white:        rgb(240, 240, 240);
 
-  --font-heading: 'Oswald', sans-serif;
+  --font-heading: 'Big Shoulders Display', sans-serif;
   --font-body:    'DM Sans', sans-serif;
   --font-serif:   'Caudex', serif;
+  --font-ui:      'Inter', sans-serif;
 
-  --max-content: 1500px;
+  --max-content: 928px;
+  --nav-height: 90px;
+
+  /* One Framer pixel in display headings; shrinks below ~617px so they fit */
+  --s: min(1px, 0.162vw);
   --page-padding: 0 20px;
 }
 
