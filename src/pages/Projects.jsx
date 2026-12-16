@@ -4,6 +4,7 @@ import PageTitle from '../components/PageTitle'
 import Footer from '../components/Footer'
 import ContactSection from '../components/ContactSection'
 import ProjCard from '../components/ProjCard'
+import WorkInProgress from '../components/WorkInProgress'
 import { projects } from '../data/projects'
 import './InnerPage.css'
 import './Projects.css'
@@ -24,15 +25,19 @@ export default function Projects() {
         {/* ── Hero title ─────────────────────────────── */}
         <PageTitle>Projects</PageTitle>
 
-        {/* ── Projects grid ──────────────────────────── */}
+        {/* ── Projects ───────────────────────────────── */}
         <section className="projects-page">
-          <div className="projects-page__grid">
-            {projects.map((p, i) => (
-              <motion.div key={p.slug} {...staggerReveal(i % 2)}>
-                <ProjCard project={p} />
-              </motion.div>
-            ))}
-          </div>
+          {projects.length === 0 ? (
+            <WorkInProgress />
+          ) : (
+            <div className="projects-page__grid">
+              {projects.map((p, i) => (
+                <motion.div key={p.slug} {...staggerReveal(i % 2)}>
+                  <ProjCard project={p} />
+                </motion.div>
+              ))}
+            </div>
+          )}
         </section>
 
         <ContactSection />
