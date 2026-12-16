@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import Home from './pages/Home'
 import About from './pages/About'
 import Projects from './pages/Projects'
@@ -8,6 +9,14 @@ import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 
 export default function App() {
+  const { pathname } = useLocation()
+  const navType = useNavigationType()
+
+  /* Start new pages at the top; Back and Forward keep their position */
+  useEffect(() => {
+    if (navType !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, navType])
+
   return (
     <Routes>
       <Route path="/"                  element={<Home />} />

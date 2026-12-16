@@ -1,10 +1,12 @@
 import SectionTitle from './SectionTitle'
+import ContactForm from './ContactForm'
 import './ContactSection.css'
 
-export default function ContactSection() {
+/* `linked` points the heading at /contact; off on the Contact page itself */
+export default function ContactSection({ linked = true }) {
   return (
     <section className="contact-section">
-      <SectionTitle label="CONTACT" to="/contact" />
+      <SectionTitle label="CONTACT" to={linked ? '/contact' : undefined} />
 
       <div className="contact-section__grid">
         <div className="contact-section__left">
@@ -19,25 +21,13 @@ export default function ContactSection() {
           </div>
         </div>
 
-        <form className="contact-section__form" onSubmit={e => e.preventDefault()}>
-          <div className="contact-section__row">
-            <div className="contact-section__field">
-              <label>First Name</label>
-              <input type="text" placeholder="John" />
-            </div>
-            <div className="contact-section__field">
-              <label>Last Name</label>
-              <input type="text" placeholder="Doe" />
-            </div>
-          </div>
-          <div className="contact-section__field">
-            <label>Message</label>
-            <textarea rows="5" placeholder="Your message..." />
-          </div>
-          <button type="submit" className="contact-section__submit">Send Message</button>
-        </form>
+        <ContactForm />
       </div>
 
+      <div className="contact-section__copyright">
+        <span>© Yafet Tegbaru {new Date().getFullYear()} - All rights reserved.</span>
+        <span className="contact-section__credit">Designed &amp; developed by Yafet Tegbaru</span>
+      </div>
     </section>
   )
 }

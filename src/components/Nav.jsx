@@ -1,85 +1,73 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import LogoAnimator from './LogoAnimator'
 import './Nav.css'
 
+const RESUME_URL = 'https://framerusercontent.com/assets/Ahj9ccl61yQCv5X48nRj6YIAXA.pdf'
+
 const links = [
-  { label: 'Experience', to: '/experience' },
-  { label: 'Projects',   to: '/projects'   },
-  { label: 'About',      to: '/about'      },
-  { label: 'Contact',    to: '/contact'    },
+  { label: 'HOME',       to: '/'           },
+  { label: 'EXPERIENCE', to: '/experience' },
+  { label: 'PROJECTS',   to: '/projects'   },
+  { label: 'ABOUT',      to: '/about'      },
+  { label: 'CONTACT',    to: '/contact'    },
 ]
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const menuRef = useRef(null)
 
+  /* Close on Escape or on a click outside the menu */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    if (!menuOpen) return
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
+    const onDown = (e) => !menuRef.current?.contains(e.target) && setMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onDown)
+    }
+  }, [menuOpen])
 
   return (
-    <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
+    <header className="nav">
       <div className="nav__inner">
-        {/* Left: nav links */}
-        <nav className="nav__links">
-          {links.map(l => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              className={({ isActive }) => `nav__link${isActive ? ' nav__link--active' : ''}`}
-            >
-              {l.label}
-            </NavLink>
-          ))}
-        </nav>
+        {/* Left: burger + dropdown menu */}
+        <div className={`nav__menu${menuOpen ? ' nav__menu--open' : ''}`} ref={menuRef}>
+          <button
+            type="button"
+            className="nav__burger"
+            onClick={() => setMenuOpen(v => !v)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="nav-links"
+          >
+            <span /><span /><span />
+          </button>
+          <nav className="nav__links" id="nav-links">
+            {links.map(l => (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.to === '/'}
+                className={({ isActive }) => `nav__link${isActive ? ' nav__link--active' : ''}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                {l.label}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
 
         {/* Centre: logo */}
         <Link to="/" className="nav__logo" aria-label="Home">
           <LogoAnimator />
         </Link>
 
-        {/* Right: resume button */}
-        <div className="nav__right">
-          <a
-            href="/resume.pdf"
-            download
-            className="nav__resume-btn"
-          >
-            Download Resume
-          </a>
-        </div>
-
-        {/* Mobile burger */}
-        <button
-          className={`nav__burger ${menuOpen ? 'nav__burger--open' : ''}`}
-          onClick={() => setMenuOpen(v => !v)}
-          aria-label="Toggle menu"
-        >
-          <span /><span /><span />
-        </button>
+        {/* Right: resume */}
+        <a href={RESUME_URL} target="_blank" rel="noreferrer" className="nav__resume"><span className="nav__resume-verb">Download </span>Resume</a>
       </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="nav__mobile-menu">
-          {links.map(l => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              className="nav__mobile-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              {l.label}
-            </NavLink>
-          ))}
-          <a href="/resume.pdf" download className="nav__mobile-resume">
-            Download Resume
-          </a>
-        </div>
-      )}
     </header>
   )
 }
