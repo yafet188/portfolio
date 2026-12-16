@@ -1,67 +1,19 @@
-export const projects = [
-  {
-    slug: 'smsm-website',
-    title: 'SMSM Website',
-    status: 'In Progress',
-    showOnHome: true,
-    featuredImage: 'https://framerusercontent.com/images/LDcjQDsxzUm5m8gXezxTPXbWrA.png',
-    image: 'https://framerusercontent.com/images/KJDBMFn6L5M733EePE3bZygZQ.png',
-    isVideo: true,
-    video: 'https://framerusercontent.com/assets/eeKmJtJvRRqSifEbjSCEhzcSb8.mp4',
-    industry: 'Software Development',
-    client: 'Congregation',
-    service: 'Web Design',
-    date: 'March 2025',
-    languages: 'TypeScript | Node.js | React.js | Next.js | Tailwind CSS',
-    description: "I developed a full-stack web application to enhance the church's online presence, focusing on delivering a user-friendly interface for visitors. Utilizing React.js and Next.js, I implemented dynamic components to ensure seamless navigation and improved performance. The UI was designed with Tailwind CSS, creating a responsive and visually appealing experience that is accessible across all devices. Additionally, I integrated backend functionalities to efficiently manage content, events, and announcements, streamlining the church's digital communication.",
-  },
-  {
-    slug: 'teggy-movie',
-    title: "Teggy's Movies",
-    status: 'Completed',
-    showOnHome: true,
-    featuredImage: 'https://framerusercontent.com/images/PI4YvWooooGTKTcXqI77L9Yvo.png',
-    image: 'https://framerusercontent.com/images/0zkhNd0tFdhnw7i9WRCuHJbA.png',
-    isVideo: true,
-    video: 'https://framerusercontent.com/assets/1rOIGPfZ3Hw2U7z4CiVspPfc3Q.mp4',
-    industry: 'Software Development',
-    client: 'Movie Watchers',
-    service: 'Film',
-    date: 'April 2025',
-    languages: 'JavaScript | HTML | React.js | Tailwind CSS | Vite',
-    description: 'I developed a responsive movie application that consumes the TMDB API, featuring dynamic search functionality for an interactive user experience. I implemented a favorite movies feature using React hooks and local storage, allowing users to easily save and access their preferred titles. The UI was enhanced with Tailwind CSS to create an intuitive, mobile-friendly interface. To ensure smooth performance, I optimized the application using React Context and memorization techniques.',
-  },
-  {
-    slug: 'study-sensei',
-    title: 'Study Sensei',
-    status: 'Completed',
-    showOnHome: true,
-    featuredImage: 'https://framerusercontent.com/images/mhVXCUgutNG8uCBXFSQ4xDMn0CQ.png',
-    image: 'https://framerusercontent.com/images/Fh9S7QpH6Dwmaykm0q5dNwPqHv0.png',
-    isVideo: true,
-    video: 'https://framerusercontent.com/assets/HUpEuVHT0R7oS4qhPfhm0jIw9gQ.mp4',
-    industry: 'Software Development',
-    client: 'Students',
-    service: 'Education',
-    date: 'November 2024',
-    languages: 'Java | Kotlin | OpenAI API',
-    description: "I developed a user-friendly application that combines key features from platforms like MyLearningSpace, Chegg, Google Calendar, and Quizlet to support student learning. By integrating the OpenAI API, the app offers personalized tutoring, dynamic study breaks, and AI-generated answers to enhance the study experience. I also designed and optimized a custom framework to ensure efficient data handling and high performance. The UI/UX was crafted to be clean and intuitive, making it accessible and easy to use for students of all technical backgrounds.",
-  },
-  {
-    slug: 'github',
-    title: 'My GitHub',
-    status: 'Ongoing',
-    showOnHome: true,
-    featuredImage: 'https://framerusercontent.com/images/9ovDd8sPVzZiOFhEcDAKI3Sdj4.png',
-    image: 'https://framerusercontent.com/images/Dx0FioI4ubXZdMqkruEtaAFfeBc.png',
-    isVideo: true,
-    video: 'https://framerusercontent.com/assets/gp4GBOo11kZo87qbRbFAJphTKU.mp4',
-    industry: 'Software Engineering',
-    client: 'Recruiters',
-    service: 'Code Hosting',
-    date: 'January 2025',
-    languages: null,
-    link: 'https://github.com/yafet188',
-    description: "This isn't a standalone project, but you're welcome to check out my GitHub profile to see what I'm currently working on, explore my ongoing development work, and get a sense of the technologies I'm experimenting with and the skills I'm actively building.",
-  },
-]
+/* While this list is empty, Home and the Projects page show a
+   "Work in Progress" section instead of the project cards.
+
+   To add a project:
+   {
+     slug: 'my-project',           // page address: /projects/my-project
+     title: 'My Project',
+     status: 'In Progress',        // adds "(In Progress)"; use 'Completed' otherwise
+     featuredImage: '...',         // card image
+     image: '...',                 // large image on the project page
+     video: '...',                 // optional
+     service: 'Web Design',
+     date: 'January 2027',
+     languages: 'React | CSS',     // optional
+     link: 'https://...',          // optional GitHub link
+     description: '...',
+   }
+*/
+export const projects = []

@@ -1,0 +1,18 @@
+.wip {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.wip__text {
+  font-family: var(--font-body);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--color-light-brown);
+}
+
+@media (max-width: 809px) {
+  .wip__text { font-size: 26px; }
+}

@@ -9,6 +9,7 @@ import ExperienceList from '../components/ExperienceList'
 import CourseCards from '../components/CourseCards'
 import Footer from '../components/Footer'
 import ProjCard from '../components/ProjCard'
+import WorkInProgress from '../components/WorkInProgress'
 import { projects } from '../data/projects'
 import './Home.css'
 
@@ -130,19 +131,25 @@ export default function Home() {
 
         {/* ── PROJECTS ─────────────────────────────────── */}
         <section className="home__section" id="projects">
-          <SectionTitle label="PROJECTS" to="/projects" />
-          <div className="home-proj">
-            <motion.p className="home-proj__intro" {...revealProps}>
-              Click on any of the projects below to see what I've accomplished and what I'm currently working on!
-            </motion.p>
-            <div className="home-proj__grid">
-              {projects.map((p, i) => (
-                <motion.div key={p.slug} {...staggerReveal(i % 2)}>
-                  <ProjCard project={p} />
-                </motion.div>
-              ))}
-            </div>
-          </div>
+          {projects.length === 0 ? (
+            <WorkInProgress />
+          ) : (
+            <>
+              <SectionTitle label="PROJECTS" to="/projects" />
+              <div className="home-proj">
+                <motion.p className="home-proj__intro" {...revealProps}>
+                  Click on any of the projects below to see what I've accomplished and what I'm currently working on!
+                </motion.p>
+                <div className="home-proj__grid">
+                  {projects.map((p, i) => (
+                    <motion.div key={p.slug} {...staggerReveal(i % 2)}>
+                      <ProjCard project={p} />
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
         </section>
 
         {/* ── ABOUT ────────────────────────────────────── */}
