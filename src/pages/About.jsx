@@ -42,12 +42,11 @@ export default function About() {
 
             <div className="about__bio">
               <p className="about__bio-main">
-                I am currently pursuing a Bachelor of Science (Honours) in Computer Science
-                with a Minor in User Experience (UX) Design at Wilfrid Laurier University.
-                I'm in my fourth year of studies and have chosen to extend the program by an
-                additional year to further deepen my understanding, gain more hands-on
-                experience, and take advantage of additional learning and project opportunities
-                that align with my career goals.
+                I hold a Bachelor of Science (Honours) in Computer Science with a Minor in
+                User Experience (UX) Design from Wilfrid Laurier University. I extended the
+                program by a year to deepen my understanding and gain more hands-on experience
+                through additional learning and projects. I now work at MDW Group Africa, where
+                I oversee technical operations and systems infrastructure.
               </p>
               <p className="about__bio-sub">
                 I'm passionate about blending art and technology to design visually engaging
